@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رسالة ليارا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #d9ccff, #c7ecff);
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 24px;
+      text-align: center;
+      background: #fff;
+      color: #3d2b56;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(90, 50, 130, .2);
+    }
+    h1 { font-size: 2rem; margin-bottom: 16px; color: #c2417f; }
+    p { font-size: 1.15rem; line-height: 2; }
+    button {
+      margin-top: 24px;
+      padding: 12px 28px;
+      font: inherit;
+      color: #fff;
+      background: #c2417f;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    #secret { display: none; margin-top: 20px; font-weight: bold; }
+    .float {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      animation: up 5s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes up { to { transform: translateY(-115vh) rotate(30deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>يا يارا 💖</h1>
+    <p>
+      رغم إنك بتمسحيني كتير من اللعبة 😂<br>
+      بس عادي، هنفضل صحاب<br>
+      وإخوات برضو 🤝✨
+    </p>
+    <button id="btn">دوسي هنا 🎁</button>
+    <p id="secret">ربنا يفرحك دايماً يا يارا 🌸<br>(وبلاش تمسحيني تاني بقى 😄)</p>
+  </main>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function () {
+      document.getElementById("secret").style.display = "block";
+      var icons = ["💖", "🌸", "✨", "🎈", "🎮"];
+      for (var i = 0; i < 40; i++) {
+        var el = document.createElement("span");
+        el.className = "float";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 95 + "vw";
+        el.style.animationDelay = Math.random() * 1.5 + "s";
+        el.addEventListener("animationend", function () { this.remove(); });
+        document.body.appendChild(el);
+      }
+    });
+  </script>
+</body>
+</html>
