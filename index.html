@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>رسالة ليارا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,66 +13,94 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      overflow: hidden;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #ffd6e7, #d9ccff, #c7ecff);
+      overflow-x: hidden;
+      font-family: Cairo, Tahoma, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at center, #2a1150, #12072b 60%, #070314);
     }
     .card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 420px;
-      padding: 36px 24px;
+      max-width: 460px;
+      padding: 36px 22px;
       text-align: center;
-      background: #fff;
-      color: #3d2b56;
-      border-radius: 24px;
-      box-shadow: 0 16px 40px rgba(90, 50, 130, .2);
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 215, 120, .35);
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, .6), 0 0 40px rgba(180, 110, 255, .25);
     }
-    h1 { font-size: 2rem; margin-bottom: 16px; color: #c2417f; }
-    p { font-size: 1.15rem; line-height: 2; }
+    .small { color: #f5d88a; font-weight: 700; font-size: .95rem; }
+    h1 {
+      font-family: Amiri, serif;
+      font-size: 4.5rem;
+      line-height: 1.4;
+      text-shadow: 0 0 20px #b56cff;
+    }
+    .heart { font-size: 4rem; margin: 8px 0 16px; animation: beat 1.5s infinite; }
+    @keyframes beat { 50% { transform: scale(1.18); } }
+    #intro { font-family: Amiri, serif; font-size: 1.3rem; line-height: 2; }
     button {
+      width: 100%;
       margin-top: 24px;
-      padding: 12px 28px;
-      font: inherit;
-      color: #fff;
-      background: #c2417f;
+      padding: 14px;
+      font: 700 1.05rem Cairo, Tahoma, sans-serif;
+      color: #1c0b33;
+      background: linear-gradient(135deg, #f5d061, #e0aa3e);
       border: 0;
-      border-radius: 999px;
+      border-radius: 16px;
       cursor: pointer;
     }
-    #secret { display: none; margin-top: 8px; }
+    #letter { display: none; }
+    #text {
+      margin-top: 16px;
+      padding: 16px 4px;
+      border-block: 1px solid rgba(255, 255, 255, .15);
+      font-family: Amiri, serif;
+      font-size: 1.25rem;
+      line-height: 2.1;
+      text-align: right;
+      white-space: pre-wrap;
+    }
+    .sign { margin-top: 14px; color: #f5d88a; font-size: .9rem; }
     .float {
       position: fixed;
       bottom: -40px;
       font-size: 24px;
-      animation: up 5s linear forwards;
       pointer-events: none;
+      animation: up 5s linear forwards;
     }
     @keyframes up { to { transform: translateY(-115vh) rotate(30deg); opacity: 0; } }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>يا يارا 💖</h1>
-    <p id="intro">النهارده يوم مميز، وعندي ليكي كلام ✨</p>
-    <button id="btn">دوس هنا 🎁</button>
-    <div id="secret">
-      <p>
-        النهارده يوم مميز، وحبيت أقولك إن وجودك فيه فرق 🌸<br>
-        ربنا يجعل يومك كله ضحك وفرحة، ويحققلك كل اللي نفسك فيه 🤲<br>
-        ورغم إنك بتمسحيني كتير من اللعبة 😂<br>
-        بس عادي، هنفضل صحاب وإخوات برضو 🤝💖
-      </p>
+    <p class="small">لأحلى صاحبة وأخت</p>
+    <h1>يارا</h1>
+    <div class="heart">💜</div>
+
+    <div id="start">
+      <p id="intro">"في ناس وجودهم بيخلي اليوم أحلى..<br>وإنتي منهم يا يارا."</p>
+      <button id="open">دوس هنا 💌</button>
+    </div>
+
+    <div id="letter">
+      <p class="small">يا يارا يا جدعة 🌸</p>
+      <p id="text"></p>
+      <p class="sign">ربنا يديم صحوبيتنا وما يحرمناش من الضحكة دي 🤝</p>
+      <button id="party">املي الشاشة فرحة ✨</button>
     </div>
   </main>
 
   <script>
-    document.getElementById("btn").addEventListener("click", function () {
-      document.getElementById("secret").style.display = "block";
-      document.getElementById("intro").style.display = "none";
-      this.style.display = "none";
-      var icons = ["💖", "🌸", "✨", "🎈", "🎮"];
+    var message =
+      "النهارده يوم مميز، وقلت لازم أقولك كلمتين من القلب.\n\n" +
+      "إنتي مش مجرد صاحبة، إنتي أخت بجد، والكلام معاكي والضحك معاكي ليهم طعم تاني.\n\n" +
+      "ربنا يفرح قلبك، ويحققلك كل اللي نفسك فيه، ويبعد عنك أي حاجة تزعلك.\n\n" +
+      "ورغم إنك بتمسحيني كتير من اللعبة 😂 بس عادي، هنفضل صحاب وإخوات برضو 💜";
+
+    function party() {
+      var icons = ["💜", "🌸", "✨", "🎈", "🎮"];
       for (var i = 0; i < 40; i++) {
         var el = document.createElement("span");
         el.className = "float";
@@ -81,7 +110,19 @@
         el.addEventListener("animationend", function () { this.remove(); });
         document.body.appendChild(el);
       }
+    }
+
+    document.getElementById("open").addEventListener("click", function () {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("letter").style.display = "block";
+      party();
+      var chars = Array.from(message), i = 0;
+      var timer = setInterval(function () {
+        document.getElementById("text").textContent += chars[i++];
+        if (i >= chars.length) clearInterval(timer);
+      }, 40);
     });
+    document.getElementById("party").addEventListener("click", party);
   </script>
 </body>
 </html>
