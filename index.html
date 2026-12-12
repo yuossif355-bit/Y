@@ -40,7 +40,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    #secret { display: none; margin-top: 20px; font-weight: bold; }
+    #secret { display: none; margin-top: 8px; }
     .float {
       position: fixed;
       bottom: -40px;
@@ -54,18 +54,23 @@
 <body>
   <main class="card">
     <h1>يا يارا 💖</h1>
-    <p>
-      رغم إنك بتمسحيني كتير من اللعبة 😂<br>
-      بس عادي، هنفضل صحاب<br>
-      وإخوات برضو 🤝✨
-    </p>
-    <button id="btn">دوسي هنا 🎁</button>
-    <p id="secret">ربنا يفرحك دايماً يا يارا 🌸<br>(وبلاش تمسحيني تاني بقى 😄)</p>
+    <p id="intro">النهارده يوم مميز، وعندي ليكي كلام ✨</p>
+    <button id="btn">دوس هنا 🎁</button>
+    <div id="secret">
+      <p>
+        النهارده يوم مميز، وحبيت أقولك إن وجودك فيه فرق 🌸<br>
+        ربنا يجعل يومك كله ضحك وفرحة، ويحققلك كل اللي نفسك فيه 🤲<br>
+        ورغم إنك بتمسحيني كتير من اللعبة 😂<br>
+        بس عادي، هنفضل صحاب وإخوات برضو 🤝💖
+      </p>
+    </div>
   </main>
 
   <script>
     document.getElementById("btn").addEventListener("click", function () {
       document.getElementById("secret").style.display = "block";
+      document.getElementById("intro").style.display = "none";
+      this.style.display = "none";
       var icons = ["💖", "🌸", "✨", "🎈", "🎮"];
       for (var i = 0; i < 40; i++) {
         var el = document.createElement("span");
